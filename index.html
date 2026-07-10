@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HEIRLOOM Brand Book</title>
+<title>Heirloom Brand Book</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -265,143 +265,26 @@
   section{padding:132px 0}
   .hero{padding:88px 0 72px}
 
+
+  /* ===== NO ILLUSTRATIONS / FEWER LINES ===== */
+  .tag::before{background:none;content:"/  ";color:#141210}
+  .eyebrow::before{display:none}
+  .eyebrow{gap:0}
+  .dark{border-left:none}
+  .verdict{border-left:none;padding-left:0;font-style:italic}
+  .spec-row{grid-template-columns:96px 1fr 76px}
+  .phase{grid-template-columns:132px 1fr}
+  @media(max-width:640px){.phase{grid-template-columns:1fr;gap:8px}}
+  .cardhead{margin-bottom:8px}
+  .band{height:clamp(340px,64vh,640px)}
+
 </style>
 </head>
 <body>
 
 <!-- ===== SVG SYMBOL LIBRARY ===== -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <symbol id="i-tomato" viewBox="0 0 120 120">
-    <circle cx="60" cy="68" r="40" fill="#C0392A"/>
-    <path d="M60 32 L45 22 L58 41 Z" fill="#2E6B3C"/>
-    <path d="M60 32 L75 22 L62 41 Z" fill="#2E6B3C"/>
-    <path d="M60 30 L60 15 L67 22 Z" fill="#2E6B3C"/>
-    <circle cx="60" cy="35" r="9" fill="#2E6B3C"/>
-  </symbol>
-  <symbol id="i-onion" viewBox="0 0 120 120">
-    <path d="M60 34 C85 40 88 66 82 87 C78 103 68 108 60 108 C52 108 42 103 38 87 C32 66 35 40 60 34 Z" fill="#D79E2C"/>
-    <path d="M53 44 C50 66 50 90 56 106" stroke="#B07F1F" stroke-width="3" fill="none"/>
-    <path d="M67 44 C70 66 70 90 64 106" stroke="#B07F1F" stroke-width="3" fill="none"/>
-    <path d="M60 36 C57 24 51 20 45 17 M60 36 C63 22 69 19 75 17 M60 36 L60 13" stroke="#2E6B3C" stroke-width="4" stroke-linecap="round" fill="none"/>
-  </symbol>
-  <symbol id="i-artichoke" viewBox="0 0 120 120">
-    <path d="M60 26 C39 34 33 58 40 83 C46 105 74 105 80 83 C87 58 81 34 60 26 Z" fill="#2E6B3C"/>
-    <g fill="#3E7F4A">
-      <path d="M60 40 L45 49 L60 58 L75 49 Z"/>
-      <path d="M46 60 L36 68 L49 74 L55 63 Z"/>
-      <path d="M74 60 L84 68 L71 74 L65 63 Z"/>
-      <path d="M60 62 L47 71 L60 80 L73 71 Z"/>
-      <path d="M52 82 L45 90 L60 94 L61 84 Z"/>
-      <path d="M68 82 L75 90 L60 94 L59 84 Z"/>
-    </g>
-    <path d="M60 26 L60 12" stroke="#2E6B3C" stroke-width="5" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="i-zucchini" viewBox="0 0 120 120">
-    <g transform="rotate(-24 60 60)">
-      <rect x="24" y="46" width="70" height="30" rx="15" fill="#2E6B3C"/>
-      <rect x="90" y="53" width="13" height="16" rx="6" fill="#3E7F4A"/>
-      <path d="M101 57 L112 48" stroke="#2E6B3C" stroke-width="4" stroke-linecap="round"/>
-    </g>
-  </symbol>
-  <symbol id="i-melon" viewBox="0 0 120 120">
-    <circle cx="60" cy="64" r="40" fill="#5C8A3C"/>
-    <path d="M60 24 C60 44 60 84 60 104" stroke="#3E6B2A" stroke-width="3" fill="none"/>
-    <path d="M36 32 C46 52 46 76 36 96" stroke="#3E6B2A" stroke-width="3" fill="none"/>
-    <path d="M84 32 C74 52 74 76 84 96" stroke="#3E6B2A" stroke-width="3" fill="none"/>
-    <path d="M60 24 L60 14" stroke="#2E6B3C" stroke-width="5" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="i-squash" viewBox="0 0 120 120">
-    <path d="M58 42 C48 42 44 54 47 63 C40 71 39 87 49 97 C61 108 77 104 80 90 C90 78 84 57 71 51 C70 44 66 42 58 42 Z" fill="#C9822E"/>
-    <path d="M58 42 C58 31 60 23 67 16" stroke="#2E6B3C" stroke-width="5" stroke-linecap="round" fill="none"/>
-  </symbol>
-  <symbol id="i-herb" viewBox="0 0 120 120">
-    <path d="M60 106 L60 24" stroke="#2E6B3C" stroke-width="5" stroke-linecap="round" fill="none"/>
-    <g fill="#3E7F4A">
-      <path d="M60 42 C44 36 36 44 36 54 C50 58 58 52 60 42 Z"/>
-      <path d="M60 42 C76 36 84 44 84 54 C70 58 62 52 60 42 Z"/>
-      <path d="M60 64 C46 60 40 68 40 76 C52 80 58 74 60 64 Z"/>
-      <path d="M60 64 C74 60 80 68 80 76 C68 80 62 74 60 64 Z"/>
-      <path d="M60 26 C52 20 46 24 44 32 C54 36 58 32 60 26 Z"/>
-      <path d="M60 26 C68 20 74 24 76 32 C66 36 62 32 60 26 Z"/>
-    </g>
-  </symbol>
-  <symbol id="i-sprout" viewBox="0 0 120 120">
-    <path d="M60 106 L60 52" stroke="#2E6B3C" stroke-width="5" stroke-linecap="round"/>
-    <path d="M60 62 C40 60 30 44 32 30 C52 30 60 44 60 62 Z" fill="#3E7F4A"/>
-    <path d="M60 54 C80 52 90 38 88 24 C68 24 60 38 60 54 Z" fill="#2E6B3C"/>
-    <path d="M40 106 C53 100 67 100 80 106" stroke="#141613" stroke-width="4" fill="none" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="i-dog" viewBox="0 0 170 120">
-    <g fill="#141613">
-      <rect x="34" y="50" width="76" height="36" rx="12"/>
-      <circle cx="120" cy="52" r="20"/>
-      <path d="M108 34 L122 15 L131 40 Z"/>
-      <rect x="130" y="52" width="20" height="14" rx="7"/>
-      <rect x="44" y="82" width="11" height="28" rx="5"/>
-      <rect x="92" y="82" width="11" height="28" rx="5"/>
-      <path d="M34 58 C16 52 10 34 12 24 C26 30 36 44 40 58 Z"/>
-    </g>
-    <circle cx="126" cy="48" r="3" fill="#ECEBE3"/>
-  </symbol>
-  <symbol id="i-dog-lt" viewBox="0 0 170 120">
-    <g fill="#ECEBE3">
-      <rect x="34" y="50" width="76" height="36" rx="12"/>
-      <circle cx="120" cy="52" r="20"/>
-      <path d="M108 34 L122 15 L131 40 Z"/>
-      <rect x="130" y="52" width="20" height="14" rx="7"/>
-      <rect x="44" y="82" width="11" height="28" rx="5"/>
-      <rect x="92" y="82" width="11" height="28" rx="5"/>
-      <path d="M34 58 C16 52 10 34 12 24 C26 30 36 44 40 58 Z"/>
-    </g>
-    <circle cx="126" cy="48" r="3" fill="#141613"/>
-  </symbol>
-  <symbol id="i-bee" viewBox="0 0 160 120">
-    <ellipse cx="90" cy="66" rx="40" ry="26" fill="#D79E2C"/>
-    <g fill="#141613">
-      <path d="M80 42 C86 40 96 40 100 42 L100 90 C96 92 86 92 80 90 Z"/>
-      <path d="M112 48 C119 55 121 62 121 66 C121 70 119 77 112 84 Z"/>
-      <circle cx="50" cy="66" r="12"/>
-    </g>
-    <g fill="#ECEBE3" stroke="#141613" stroke-width="3">
-      <ellipse cx="80" cy="30" rx="20" ry="12" transform="rotate(-20 80 30)"/>
-      <ellipse cx="106" cy="34" rx="18" ry="11" transform="rotate(18 106 34)"/>
-    </g>
-    <path d="M44 56 L36 44 M50 54 L50 40" stroke="#141613" stroke-width="3" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="g-tee" viewBox="0 0 130 130">
-    <path d="M40 26 L52 20 C60 28 70 28 78 20 L90 26 L112 42 L98 58 L90 52 L90 110 L40 110 L40 52 L32 58 L18 42 Z" fill="none" stroke="#141613" stroke-width="4" stroke-linejoin="round"/>
-    <circle cx="65" cy="76" r="11" fill="#C0392A"/>
-  </symbol>
-  <symbol id="g-coat" viewBox="0 0 130 130">
-    <path d="M42 24 L60 18 L65 27 L70 18 L88 24 L98 40 L88 50 L88 112 L42 112 L42 50 L32 40 Z" fill="none" stroke="#141613" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M65 27 L65 112" stroke="#141613" stroke-width="3"/>
-    <rect x="47" y="70" width="17" height="19" fill="none" stroke="#141613" stroke-width="3"/>
-    <rect x="66" y="70" width="17" height="19" fill="none" stroke="#141613" stroke-width="3"/>
-    <circle cx="65" cy="46" r="3.4" fill="#C0392A"/>
-  </symbol>
-  <symbol id="g-cap" viewBox="0 0 130 104">
-    <path d="M24 66 C24 34 44 22 66 22 C88 22 104 38 104 62 L64 62 Z" fill="none" stroke="#141613" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M22 64 L64 62 L64 75 L30 75 C24 75 22 71 22 64 Z" fill="none" stroke="#141613" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M64 62 C86 60 105 60 119 69 C112 78 92 77 64 75 Z" fill="none" stroke="#141613" stroke-width="4" stroke-linejoin="round"/>
-    <circle cx="64" cy="42" r="4.5" fill="#C0392A"/>
-  </symbol>
-  <symbol id="g-tote" viewBox="0 0 120 132">
-    <path d="M40 42 C40 24 80 24 80 42" fill="none" stroke="#141613" stroke-width="4"/>
-    <rect x="28" y="42" width="64" height="74" rx="4" fill="none" stroke="#141613" stroke-width="4"/>
-    <circle cx="60" cy="80" r="11" fill="#C0392A"/>
-  </symbol>
-  <symbol id="g-packet" viewBox="0 0 110 140">
-    <rect x="18" y="14" width="74" height="112" rx="3" fill="none" stroke="#141613" stroke-width="4"/>
-    <path d="M18 44 L92 44 L92 17 C92 15 90 14 88 14 L22 14 C20 14 18 15 18 17 Z" fill="#2E6B3C"/>
-    <circle cx="55" cy="74" r="14" fill="#C0392A"/>
-    <line x1="30" y1="100" x2="80" y2="100" stroke="#82877C" stroke-width="3"/>
-    <line x1="30" y1="110" x2="80" y2="110" stroke="#82877C" stroke-width="3"/>
-    <line x1="30" y1="119" x2="66" y2="119" stroke="#82877C" stroke-width="3"/>
-  </symbol>
-</defs></svg>
-
 <div class="nav"><div class="wrap">
-  <span class="brand"><svg><use href="#i-tomato"/></svg> HEIRLOOM<b>.</b></span>
+  <span class="brand">Heirloom<b>.</b></span>
   <a href="#lookbook">Lookbook</a>
   <a href="#teardown">Teardown</a>
   <a href="#concept">Concept</a>
@@ -418,7 +301,7 @@
   <div class="hero-grid">
     <div class="hero-copy">
       <div class="kicker">Brand Concept / <b>Seed Catalog № 01</b></div>
-      <h1>HEIR<em>LOOM</em><span class="dot">.</span></h1>
+      <h1>Heir<em>loom</em><span class="dot">.</span></h1>
       <p class="lede">Garden-grown essentials. Fewer, better, made to be passed down, like the tomatoes.</p>
     </div>
     <div class="hero-photo"><img loading="lazy" src="mockups/9361b226f56a34b1045d3e359e0e958679a37d9d4dbd16259c411d028ba68216.jpg" alt="Heirloom SS26 campaign"></div>
@@ -430,6 +313,8 @@
     <div><span class="k">Feel</span><span class="v">Essential / vintage / quiet</span></div>
   </div>
 </div></header>
+
+<div class="band"><img loading="lazy" src="mockups/ce0ee6301288b7ceb39098ffca02716fe87cbfb841ec6238a8a9d36aa246380c.jpg" alt="In the beds at dusk"></div>
 
 <!-- LOOKBOOK -->
 <section id="lookbook" style="padding-top:64px"><div class="wrap">
@@ -471,8 +356,7 @@
     <p class="kt">The opening</p>
     <h3>Nobody owns the warm, well-made, homegrown middle.</h3>
     <p>Bram’s is cold-luxury; Anwar is hype-streetwear. Neither feels <b>essential, vintage, and satisfying</b>: the farm-stand-meets-good-workwear feeling. And neither has a <b>real garden behind it.</b> You do: tomatoes, zucchini, artichoke, onions, melon, herbs, squash, the dogs, and bees on the way. That’s not a mood board; it’s a genuine world with characters and seasons. The spin: elevated <b>garden-workwear essentials</b> with a quiet, vintage soul, priced right in the gap.</p>
-    <svg class="deco" viewBox="0 0 170 120"><use href="#i-dog-lt"/></svg>
-  </div>
+    </div>
 </div></section>
 
 <!-- CONCEPT -->
@@ -483,15 +367,15 @@
 
   <div class="cols3" style="margin-top:64px">
     <div class="block">
-      <div class="cardhead"><div class="ic"><svg class="icon" viewBox="0 0 120 120"><use href="#i-tomato"/></svg></div><h3>The motif</h3></div>
+      <div class="cardhead"><h3>The motif</h3></div>
       <p>The kitchen garden, the whole bed, not one crop. Heirloom tomato as the hero icon, with a rotating cast: zucchini, artichoke, onions, melon, herbs, squash. Engraved produce illustration, seed-packet detailing.</p>
     </div>
     <div class="block">
-      <div class="cardhead"><div class="ic"><svg class="icon" viewBox="0 0 170 120"><use href="#i-dog"/></svg></div><h3>The world</h3></div>
+      <div class="cardhead"><h3>The world</h3></div>
       <p>A working garden and the life around it: the potting shed, the market stall, the dogs asleep in the beds, and the bees moving in. Products are “varieties,” drops are “sowings &amp; harvests,” the newsletter is a “seed catalog.”</p>
     </div>
     <div class="block">
-      <div class="cardhead"><div class="ic"><svg class="icon" viewBox="0 0 130 130"><use href="#g-coat"/></svg></div><h3>The feeling</h3></div>
+      <div class="cardhead"><h3>The feeling</h3></div>
       <p>Essential, vintage, quiet. Garden-workwear you’d actually wear to dig: chore coats, canvas, corduroy, heavyweight cotton, that also looks right at the market. Nothing throwaway.</p>
     </div>
   </div>
@@ -529,14 +413,6 @@
     <div class="sw"><div class="chip" style="background:#ECEBE3;box-shadow:inset 0 0 0 1px var(--line)"></div><span class="n">Paper</span><span class="h">#ECEBE3</span></div>
   </div>
 
-  <p class="kt" style="margin:56px 0 8px">Product mockups / flat line system</p>
-  <div class="mockrow">
-    <div class="mock"><div class="ic"><svg class="icon" viewBox="0 0 130 130"><use href="#g-tee"/></svg></div><div class="cap">Slogan Tee</div></div>
-    <div class="mock"><div class="ic"><svg class="icon" viewBox="0 0 130 130"><use href="#g-coat"/></svg></div><div class="cap">Chore Coat</div></div>
-    <div class="mock"><div class="ic"><svg class="icon" viewBox="0 0 130 104"><use href="#g-cap"/></svg></div><div class="cap">6-Panel Cap</div></div>
-    <div class="mock"><div class="ic"><svg class="icon" viewBox="0 0 120 132"><use href="#g-tote"/></svg></div><div class="cap">Market Tote</div></div>
-  </div>
-
   <div class="cols2" style="margin-top:60px">
     <div class="typespec">
       <div class="big">Archivo<br>Bold</div>
@@ -548,9 +424,9 @@
     <div class="typespec">
       <div class="note" style="margin-top:0;margin-bottom:14px">Logo lockups</div>
       <div class="locks">
-        <div class="lock dark-l"><span class="wm" style="color:var(--paper);font-size:16px;flex-direction:column"><svg style="width:24px;height:24px"><use href="#i-tomato"/></svg><span style="margin-top:8px">HEIRLOOM</span><small>EST. IN THE GARDEN</small></span></div>
+        <div class="lock dark-l"><span class="wm" style="color:var(--paper);font-size:16px;flex-direction:column"><span style="margin-top:8px">Heirloom</span><small>EST. IN THE GARDEN</small></span></div>
         <div class="lock green-l"><span class="wm" style="color:var(--paper);font-size:30px">H<span style="color:var(--gold)">.</span>L</span><span class="kt" style="color:#CBD8C6;margin-top:4px">Seed Co.</span></div>
-        <div class="lock red-l"><span class="wm" style="color:var(--paper);font-size:20px">HEIRLOOM<span style="color:var(--ink)">.</span></span><span class="kt" style="color:rgba(255,255,255,.7);margin-top:4px">Variety № 001</span></div>
+        <div class="lock red-l"><span class="wm" style="color:var(--paper);font-size:20px">Heirloom<span style="color:var(--ink)">.</span></span><span class="kt" style="color:rgba(255,255,255,.7);margin-top:4px">Variety № 001</span></div>
       </div>
       <div class="note" style="margin-top:16px">Bold wordmark, an “H.L Seed Co.” stamp, and a circular seed-packet seal for caps, woven labels and hangtags. The heirloom tomato is the only illustrated mark, used small.</div>
     </div>
@@ -596,13 +472,13 @@
 
   <p class="eyebrow" style="margin-top:80px">Product naming / the variety system</p>
   <div class="spec">
-    <div class="spec-row"><div class="ic"><svg class="icon" viewBox="0 0 120 120"><use href="#i-tomato"/></svg></div><span class="code">V.001</span><span class="nm">Brandywine Heavyweight Tee<span>tomato / sows year-round</span></span><span class="pr">$54</span></div>
-    <div class="spec-row"><div class="ic"><svg class="icon" viewBox="0 0 120 120"><use href="#i-tomato"/></svg></div><span class="code">V.014</span><span class="nm">Costoluto Camp-Collar Overshirt<span>tomato / harvest: summer</span></span><span class="pr">$145</span></div>
-    <div class="spec-row"><div class="ic"><svg class="icon" viewBox="0 0 120 120"><use href="#i-artichoke"/></svg></div><span class="code">V.021</span><span class="nm">Violetta Chore Coat<span>artichoke / all-season</span></span><span class="pr">$280</span></div>
-    <div class="spec-row"><div class="ic"><svg class="icon" viewBox="0 0 120 120"><use href="#i-zucchini"/></svg></div><span class="code">V.033</span><span class="nm">Costata Corduroy Trouser<span>zucchini / harvest: autumn</span></span><span class="pr">$160</span></div>
-    <div class="spec-row"><div class="ic"><svg class="icon" viewBox="0 0 120 120"><use href="#i-onion"/></svg></div><span class="code">V.045</span><span class="nm">Borettana Beanie<span>onion / harvest: winter</span></span><span class="pr">$42</span></div>
-    <div class="spec-row"><div class="ic"><svg class="icon" viewBox="0 0 120 120"><use href="#i-melon"/></svg></div><span class="code">V.052</span><span class="nm">Charentais Canvas Cap<span>melon / sows year-round</span></span><span class="pr">$46</span></div>
-    <div class="spec-row"><div class="ic"><svg class="icon" viewBox="0 0 170 120"><use href="#i-dog"/></svg></div><span class="code">V.070</span><span class="nm">The Garden Dog Bandana<span>for the crew in the beds</span></span><span class="pr">$24</span></div>
+    <div class="spec-row"><span class="code">V.001</span><span class="nm">Brandywine Heavyweight Tee<span>tomato / sows year-round</span></span><span class="pr">$54</span></div>
+    <div class="spec-row"><span class="code">V.014</span><span class="nm">Costoluto Camp-Collar Overshirt<span>tomato / harvest: summer</span></span><span class="pr">$145</span></div>
+    <div class="spec-row"><span class="code">V.021</span><span class="nm">Violetta Chore Coat<span>artichoke / all-season</span></span><span class="pr">$280</span></div>
+    <div class="spec-row"><span class="code">V.033</span><span class="nm">Costata Corduroy Trouser<span>zucchini / harvest: autumn</span></span><span class="pr">$160</span></div>
+    <div class="spec-row"><span class="code">V.045</span><span class="nm">Borettana Beanie<span>onion / harvest: winter</span></span><span class="pr">$42</span></div>
+    <div class="spec-row"><span class="code">V.052</span><span class="nm">Charentais Canvas Cap<span>melon / sows year-round</span></span><span class="pr">$46</span></div>
+    <div class="spec-row"><span class="code">V.070</span><span class="nm">The Garden Dog Bandana<span>for the crew in the beds</span></span><span class="pr">$24</span></div>
   </div>
 </div></section>
 
@@ -614,32 +490,32 @@
 
   <p class="kt" style="margin:48px 0 4px">The price ladder</p>
   <div class="ladder">
-    <div class="rung"><div class="ic"><svg class="icon" viewBox="0 0 130 130"><use href="#g-tee"/></svg></div><div class="t">Gateway</div><div class="p">$24–54</div><div class="d">Slogan tees, caps, totes, the dog bandana. Evergreen cash cow &amp; the easy gift.</div></div>
-    <div class="rung"><div class="ic"><svg class="icon" viewBox="0 0 130 104"><use href="#g-cap"/></svg></div><div class="t">Wardrobe</div><div class="p">$90–170</div><div class="d">Overshirts, corduroys, heavy knits, garden trousers. The repeat-buy core.</div></div>
-    <div class="rung"><div class="ic"><svg class="icon" viewBox="0 0 130 130"><use href="#g-coat"/></svg></div><div class="t">Keepsake</div><div class="p">$220–320</div><div class="d">Chore coats, waxed canvas, pieces built to be handed down. The halo.</div></div>
-    <div class="rung"><div class="ic"><svg class="icon" viewBox="0 0 120 132"><use href="#g-tote"/></svg></div><div class="t">Rare variety</div><div class="p">1-of-1</div><div class="d">Botanically dyed single pieces (onion-skin, marigold). Drawn by lottery.</div></div>
+    <div class="rung"><div class="t">Gateway</div><div class="p">$24–54</div><div class="d">Slogan tees, caps, totes, the dog bandana. Evergreen cash cow &amp; the easy gift.</div></div>
+    <div class="rung"><div class="t">Wardrobe</div><div class="p">$90–170</div><div class="d">Overshirts, corduroys, heavy knits, garden trousers. The repeat-buy core.</div></div>
+    <div class="rung"><div class="t">Keepsake</div><div class="p">$220–320</div><div class="d">Chore coats, waxed canvas, pieces built to be handed down. The halo.</div></div>
+    <div class="rung"><div class="t">Rare variety</div><div class="p">1-of-1</div><div class="d">Botanically dyed single pieces (onion-skin, marigold). Drawn by lottery.</div></div>
   </div>
 
   <p class="kt" style="margin:56px 0 4px">Drops timed to the growing season</p>
   <div class="cal">
-    <div class="season"><div class="ic"><svg class="icon" viewBox="0 0 120 120"><use href="#i-sprout"/></svg></div><div class="s">Spring</div><h4>Sowing</h4><p>Light layers, seed-packet graphics, the year’s first “seed catalog” drop.</p></div>
-    <div class="season"><div class="ic"><svg class="icon" viewBox="0 0 120 120"><use href="#i-tomato"/></svg></div><div class="s">Summer</div><h4>Tomato Season</h4><p>Heirloom-red capsule, tees &amp; camp shirts, peak market-stall energy.</p></div>
-    <div class="season flag"><div class="ic"><svg class="icon" viewBox="0 0 120 120"><use href="#i-squash"/></svg></div><div class="s">Autumn / flagship</div><h4>Harvest</h4><p>The flagship. Chore coats, corduroy, knitwear, squash &amp; artichoke story.</p></div>
-    <div class="season"><div class="ic"><svg class="icon" viewBox="0 0 160 120"><use href="#i-bee"/></svg></div><div class="s">Winter</div><h4>The Bees Arrive</h4><p>Honey-gold capsule, heavy knits, the bee story + first jars of honey.</p></div>
+    <div class="season"><div class="s">Spring</div><h4>Sowing</h4><p>Light layers, seed-packet graphics, the year’s first “seed catalog” drop.</p></div>
+    <div class="season"><div class="s">Summer</div><h4>Tomato Season</h4><p>Heirloom-red capsule, tees &amp; camp shirts, peak market-stall energy.</p></div>
+    <div class="season flag"><div class="s">Autumn / flagship</div><h4>Harvest</h4><p>The flagship. Chore coats, corduroy, knitwear, squash &amp; artichoke story.</p></div>
+    <div class="season"><div class="s">Winter</div><h4>The Bees Arrive</h4><p>Honey-gold capsule, heavy knits, the bee story + first jars of honey.</p></div>
   </div>
 
   <p class="kt" style="margin:56px 0 24px">Collabs with real synergy</p>
   <div class="cols3">
     <div class="block">
-      <div class="cardhead"><div class="ic"><svg class="icon" viewBox="0 0 110 140"><use href="#g-packet"/></svg></div><h3>Heritage seed co.</h3></div>
+      <div class="cardhead"><h3>Heritage seed co.</h3></div>
       <p>Co-branded seed packets in every order, a joint “grow your own” variety. Authenticity you can’t buy.</p>
     </div>
     <div class="block">
-      <div class="cardhead"><div class="ic"><svg class="icon" viewBox="0 0 120 132"><use href="#g-tote"/></svg></div><h3>Farmers market</h3></div>
+      <div class="cardhead"><h3>Farmers market</h3></div>
       <p>Market-day pop-up: product beside real produce, dogs on hand. Ties the brand to a real place.</p>
     </div>
     <div class="block">
-      <div class="cardhead"><div class="ic"><svg class="icon" viewBox="0 0 160 120"><use href="#i-bee"/></svg></div><h3>Tools &amp; honey</h3></div>
+      <div class="cardhead"><h3>Tools &amp; honey</h3></div>
       <p>A Felco / Niwaki-tier tool maker; later, your own bees’ honey as the ultimate on-brand product.</p>
     </div>
   </div>
@@ -655,22 +531,18 @@
 
   <div style="margin-top:34px">
     <div class="phase">
-      <div class="ic"><svg class="icon" viewBox="0 0 120 120"><use href="#i-sprout"/></svg></div>
       <div class="ph">Month 0–1<b>00</b></div>
       <div><h4>Plant the identity</h4><p>Lock the Heirloom wordmark, tomato seal, cool palette and the farm-stand voice. Secure the .com + socials. Build a “Seed Catalog” homepage (not a bare grid), shoot a small lookbook in the real garden, dogs included. Ship one hero early: the “Grown Not Bought” tee + cap to seed the evergreen line and start the email list.</p></div>
     </div>
     <div class="phase">
-      <div class="ic"><svg class="icon" viewBox="0 0 110 140"><use href="#g-packet"/></svg></div>
       <div class="ph">Month 2–4<b>01</b></div>
       <div><h4>Launch / “Sowing: Variety One”</h4><p>A tight 10–14 piece capsule across all rungs, each a named variety with sow/harvest copy. Waitlist + timed drop. Kraft packaging with a stamped tomato seal and a real seed packet inside; the unboxing does the marketing.</p></div>
     </div>
     <div class="phase">
-      <div class="ic"><svg class="icon" viewBox="0 0 170 120"><use href="#i-dog"/></svg></div>
       <div class="ph">Month 4–8<b>02</b></div>
       <div><h4>Grow the community</h4><p>Launch the “Seed Catalog” newsletter, share the actual garden through the season, and run a first market-day pop-up: product beside real produce, dogs on hand. This warmth and realness is what neither reference has. Keep the evergreen line always-on.</p></div>
     </div>
     <div class="phase">
-      <div class="ic"><svg class="icon" viewBox="0 0 160 120"><use href="#i-bee"/></svg></div>
       <div class="ph">Month 8–12<b>03</b></div>
       <div><h4>Harvest + first honey</h4><p>Time the flagship Autumn “Harvest” drop (chore coats, corduroy) with a heritage-seed or tool collab. As the bees settle, tease the winter honey story and a honey-gold capsule. Add one credible stockist and introduce botanically-dyed “rare variety” 1-of-1s.</p></div>
     </div>
@@ -684,13 +556,11 @@
   <p class="intro">Heirloom is my pick: it carries vintage, essential and “made to last” in one real word, and the tomato is a perfect hero. If you want a different flavor of the same idea:</p>
   <div class="cols2" style="margin-top:48px">
     <div class="alt">
-      <div class="ic"><svg class="icon" viewBox="0 0 120 120"><use href="#i-herb"/></svg></div>
       <div class="nm">Potager</div>
       <div class="mo">the ornamental kitchen garden</div>
       <p>More refined and European, leans closer to Bram’s altitude while staying warm. Beautiful on a woven label; the whole veg-and-flower mix is baked in. Downside: people need to be taught to say it (“po-ta-zhay”).</p>
     </div>
     <div class="alt">
-      <div class="ic"><svg class="icon" viewBox="0 0 120 132"><use href="#g-tote"/></svg></div>
       <div class="nm">Market Day</div>
       <div class="mo">the farm stand / market stall</div>
       <p>Warmest and most accessible, closer to Anwar’s reach. Built-in event energy (“Market Day drops”), easy to say, very merch-friendly. Downside: less “made to last,” more everyday.</p>
@@ -699,7 +569,7 @@
 </div></section>
 
 <footer><div class="wrap">
-  <span class="wm"><svg><use href="#i-tomato"/></svg> HEIRLOOM</span>
+  <span class="wm">Heirloom</span>
   <span class="kt">Brand concept / seed catalog № 01 / grown not bought</span>
 </div></footer>
 
