@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEIRLOOM — Grow slow, last long.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F2EC; --ink:#191813; --dim:#6B6A61; --faint:#A3A299;
+    --sans:'Archivo',system-ui,sans-serif; --mono:'Space Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;font-size:13px;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.03em;line-height:1}
+  img{display:block;width:100%}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+  .m{max-width:1440px;margin:0 auto;padding:0 24px}
+  @media(min-width:900px){.m{padding:0 48px}}
+
+  /* NAV */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:32px;padding:20px 24px;mix-blend-mode:difference;color:#fff}
+  @media(min-width:900px){.nav{padding:24px 48px}}
+  .nav a{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;opacity:.7;transition:opacity .2s}
+  .nav a:hover{opacity:1}
+  .nav .brand{font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.01em;opacity:1}
+  .nav .cart{margin-left:auto;opacity:1}
+
+  /* HERO */
+  .hero{position:relative;height:100svh;min-height:560px;overflow:hidden}
+  .hero img{height:100%;object-fit:cover;filter:contrast(1.02) saturate(.95)}
+  .hero .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.14) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 60%,rgba(0,0,0,.28) 100%)}
+  .hero .low{position:absolute;left:24px;right:24px;bottom:30px;color:#fff}
+  @media(min-width:900px){.hero .low{left:48px;right:48px;bottom:40px}}
+  .hero h1{font-size:clamp(38px,5.5vw,84px);font-weight:600;letter-spacing:-.04em;line-height:.94}
+  .hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  .hero .mono{color:rgba(255,255,255,.75)}
+  .cta{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#fff;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:4px}
+  .cta.dark{color:var(--ink);border-color:var(--ink)}
+  .hero .corner{position:absolute;top:76px;left:24px;color:rgba(255,255,255,.7)}
+  .hero .corner2{position:absolute;top:76px;right:24px;color:rgba(255,255,255,.7);text-align:right}
+  @media(min-width:900px){.hero .corner{left:48px}.hero .corner2{right:48px}}
+
+  /* micro section header */
+  .shead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:110px 0 48px}
+  .shead .mono{color:var(--faint)}
+  .shead .mono b{color:var(--ink);font-weight:400}
+  .shead h2{font-size:15px;font-weight:600;letter-spacing:-.01em}
+
+  /* PRODUCT GRID */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:56px 20px}
+  @media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr);gap:72px 28px}}
+  .card{display:block}
+  .card .ph{aspect-ratio:4/5;overflow:hidden;background:#E9E6DD;position:relative}
+  .card img{height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.6,.2,1);filter:contrast(1.02) saturate(.96)}
+  .card:hover img{transform:scale(1.025)}
+  .card .flag{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#fff;mix-blend-mode:difference}
+  .card .info{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;gap:12px}
+  .card .nm{font-weight:600;font-size:12px;letter-spacing:-.01em}
+  .card .pr{font-family:var(--mono);font-size:10px;color:var(--dim)}
+  .card .sku{font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--faint);margin-top:5px;text-transform:uppercase}
+  .viewall{display:flex;justify-content:center;padding:72px 0 0}
+
+  /* FULL BLEED BAND */
+  .band{position:relative;overflow:hidden;height:clamp(440px,86vh,820px);margin-top:120px}
+  .band img{height:100%;object-fit:cover;filter:contrast(1.02) saturate(.95)}
+  .band .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.3) 100%)}
+  .band .cap{position:absolute;left:0;right:0;bottom:38px;text-align:center;color:#fff}
+  .band .cap .mono{display:block;color:rgba(255,255,255,.75);margin-bottom:14px}
+  .band .cap h2{font-size:clamp(28px,4vw,58px);letter-spacing:-.035em}
+  .band .cap .cta{display:inline-block;margin-top:24px}
+  .band .tl{position:absolute;top:24px;left:24px;color:rgba(255,255,255,.7)}
+  .band .tr{position:absolute;top:24px;right:24px;color:rgba(255,255,255,.7);text-align:right}
+  @media(min-width:900px){.band .tl{left:48px}.band .tr{right:48px}}
+
+  /* DUO */
+  .duo{display:grid;grid-template-columns:1fr;gap:20px;padding-top:120px}
+  @media(min-width:900px){.duo{grid-template-columns:1fr 1fr;gap:28px}}
+  .duo .cell{display:block}
+  .duo .ph{overflow:hidden;aspect-ratio:4/5;background:#E9E6DD}
+  @media(min-width:900px){.duo .ph{aspect-ratio:3/4}}
+  .duo img{height:100%;object-fit:cover;filter:contrast(1.02) saturate(.95);transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+  .duo .cell:hover img{transform:scale(1.02)}
+  .duo .info{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
+  .duo h3{font-size:13px;font-weight:600}
+  .duo .mono{color:var(--faint)}
+
+  /* PHILOSOPHY INDEX */
+  .philo{max-width:860px;margin:0 auto;padding:170px 24px 0}
+  @media(min-width:900px){.philo{padding-top:220px}}
+  .philo .mono{color:var(--faint);display:block;margin-bottom:56px;text-align:center}
+  .philo .row{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:34px 0;align-items:baseline;border-top:1px solid rgba(25,24,19,.08)}
+  .philo .row:last-child{border-bottom:1px solid rgba(25,24,19,.08)}
+  .philo .n{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--faint)}
+  .philo h3{font-size:clamp(18px,2.4vw,26px);letter-spacing:-.025em;font-weight:600}
+  .philo p{color:var(--dim);font-size:13px;margin:10px 0 0;max-width:52ch;line-height:1.65}
+
+  /* STATEMENT */
+  .statement{padding:170px 24px;text-align:center;max-width:980px;margin:0 auto}
+  @media(min-width:900px){.statement{padding:220px 48px}}
+  .statement .mono{color:var(--faint);display:block;margin-bottom:32px}
+  .statement h2{font-size:clamp(24px,3.4vw,46px);letter-spacing:-.03em;line-height:1.12;font-weight:600}
+  .statement .sub{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--dim);margin-top:32px;text-transform:uppercase}
+  .specs{display:flex;justify-content:center;gap:12px 64px;flex-wrap:wrap;margin-top:72px}
+  .specs .s{text-align:center}
+  .specs .k{font-family:var(--mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:9px}
+  .specs .v{font-weight:600;font-size:12px;letter-spacing:-.01em}
+
+  /* BTS — field notes */
+  .bts{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start}
+  @media(min-width:900px){.bts{grid-template-columns:repeat(3,1fr);gap:28px}}
+  .bts .cell{display:block}
+  .bts .ph{overflow:hidden;background:#E9E6DD}
+  .bts .cell:nth-child(1) .ph{aspect-ratio:3/4}
+  .bts .cell:nth-child(2) .ph{aspect-ratio:4/5;margin-top:56px}
+  .bts .cell:nth-child(3) .ph{aspect-ratio:3/4;margin-top:24px}
+  @media(max-width:899px){.bts .cell .ph{margin-top:0!important;aspect-ratio:4/5}}
+  .bts img{height:100%;object-fit:cover;filter:contrast(1.02) saturate(.95)}
+  .bts .note{display:flex;justify-content:space-between;margin-top:12px}
+  .bts .note .mono{color:var(--faint)}
+  @media(max-width:899px){.bts .cell:nth-child(2) .ph{margin-top:0}}
+
+  /* NEWSLETTER */
+  .news{padding:0 24px 170px;max-width:520px;margin:0 auto;text-align:center}
+  .news form{display:flex;background:#fff;margin-top:36px}
+  .news input{flex:1;border:0;background:transparent;padding:16px 18px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--ink);outline:none}
+  .news button{border:0;background:var(--ink);color:var(--bg);font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;padding:0 30px;cursor:pointer}
+  .news .fine{font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--faint);margin-top:16px;text-transform:uppercase}
+
+  /* FOOTER */
+  footer{padding:88px 24px 36px;background:var(--ink);color:var(--bg)}
+  @media(min-width:900px){footer{padding:100px 48px 40px}}
+  .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;max-width:1440px;margin:0 auto}
+  @media(max-width:820px){.fgrid{grid-template-columns:1fr 1fr}}
+  footer .brand{font-weight:700;font-size:16px}
+  footer p{color:rgba(244,242,236,.5);font-size:11px;max-width:26ch;line-height:1.7}
+  footer h4{font-family:var(--mono);font-size:8px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;color:rgba(244,242,236,.4);margin:0 0 18px}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer li{margin-bottom:10px}
+  footer a{color:rgba(244,242,236,.75);font-size:11px}
+  footer a:hover{color:#fff}
+  .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:80px auto 0;max-width:1440px;font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,242,236,.35)}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#top" class="brand">HEIRLOOM</a>
+  <a href="#shop">Shop</a>
+  <a href="#objects">Objects</a>
+  <a href="#philosophy">Philosophy</a>
+  <a href="#field">Field Notes</a>
+  <a href="#" class="cart">Bag&nbsp;/&nbsp;0</a>
+</nav>
+
+<header class="hero" id="top">
+  <img src="images/garden/10296681.jpg" alt="Heirloom garden">
+  <div class="scrim"></div>
+  <span class="mono corner">SS26 — Drop 01<br>Greenhouse</span>
+  <span class="mono corner2">55.6761°N&nbsp;12.5683°E<br>Zone 7B</span>
+  <div class="low">
+    <div class="row">
+      <h1>Grow slow, last long.</h1>
+      <a class="cta" href="#shop">Shop the drop</a>
+    </div>
+  </div>
+</header>
+
+<section id="shop" class="m">
+  <div class="shead">
+    <h2>Drop 01 — Greenhouse</h2>
+    <span class="mono">09 pieces&nbsp;&nbsp;/&nbsp;&nbsp;small run&nbsp;&nbsp;/&nbsp;&nbsp;<b>SS26</b></span>
+  </div>
+  <div class="grid">
+    <a class="card" href="#">
+      <div class="ph"><span class="flag">New</span><img src="mockups/selection/ccf533c06fd84c794a286000d92a43cf66376c227ad409b90425c19437e10f2b.jpg" alt="Right Plant Tee"></div>
+      <div class="info"><span class="nm">Right Plant Tee</span><span class="pr">€45</span></div>
+      <div class="sku">HL-TS-01 / Blush — Organic cotton, 220 gsm</div>
+    </a>
+    <a class="card" href="#">
+      <div class="ph"><span class="flag">New</span><img src="mockups/selection/1a03e39042753f6fde7222f2e8455bb0711f55b04633954249fea48fb4c9c6bf.jpg" alt="Plant Hard Tee"></div>
+      <div class="info"><span class="nm">Plant Hard Tee</span><span class="pr">€45</span></div>
+      <div class="sku">HL-TS-02 / Blush — Organic cotton, 220 gsm</div>
+    </a>
+    <a class="card" href="#">
+      <div class="ph"><span class="flag">New</span><img src="mockups/selection/9aa35e2b8b70b94dfdf8fc829f76d71a7b71498f2683b6689fc0cecaf865f3ea.jpg" alt="Plant Hard Tee — Oat"></div>
+      <div class="info"><span class="nm">Plant Hard Tee</span><span class="pr">€45</span></div>
+      <div class="sku">HL-TS-02 / Oat — Organic cotton, 220 gsm</div>
+    </a>
+    <a class="card" href="#">
+      <div class="ph"><span class="flag">New</span><img src="mockups/selection/9b740a32c376e56d7a9e775f423cfd9c922f01f49fab915529bf45f8d707265e.jpg" alt="Transplant Shock Crewneck — Washed Black"></div>
+      <div class="info"><span class="nm">Transplant Shock Crewneck</span><span class="pr">€85</span></div>
+      <div class="sku">HL-CW-03 / Washed black — Loopback, 450 gsm</div>
+    </a>
+    <a class="card" href="#">
+      <div class="ph"><span class="flag">New</span><img src="mockups/selection/1c7496a0b4699ec5e7a9755c61a09d68fb7ba06636e02b83fc26e75dc06936fe.jpg" alt="Transplant Shock Crewneck — Heather Grey"></div>
+      <div class="info"><span class="nm">Transplant Shock Crewneck</span><span class="pr">€85</span></div>
+      <div class="sku">HL-CW-03 / Heather — Loopback, 450 gsm</div>
+    </a>
+    <a class="card" href="#">
+      <div class="ph"><span class="flag">Staple</span><img src="mockups/selection/4fd576c5ebdbc1a75d79d6186957a7ac8692fba9920db011b8055e440d4b2965.jpg" alt="Box Logo Crewneck"></div>
+      <div class="info"><span class="nm">Box Logo Crewneck</span><span class="pr">€80</span></div>
+      <div class="sku">HL-CW-04 / Charcoal — Loopback, 450 gsm</div>
+    </a>
+    <a class="card" href="#">
+      <div class="ph"><span class="flag">Restock</span><img src="mockups/selection/14fbd4084722f831bc32c3c8856d6c55236e9eab118ec548520b0583a55c8148.jpg" alt="Grown Not Paid Crewneck"></div>
+      <div class="info"><span class="nm">Grown Not Paid Crewneck</span><span class="pr">€85</span></div>
+      <div class="sku">HL-CW-05 / Cobalt — Loopback, 450 gsm</div>
+    </a>
+    <a class="card" href="#">
+      <div class="ph"><span class="flag">Restock</span><img src="mockups/selection/4fb931ecf215909b53546910dd1128f3f5b9c986ce9bba68aa149ece55c06a1c.jpg" alt="Neem Hoodie"></div>
+      <div class="info"><span class="nm">Neem Hoodie</span><span class="pr">€95</span></div>
+      <div class="sku">HL-HD-06 / Cobalt — Heavy fleece, 480 gsm</div>
+    </a>
+    <a class="card" href="#">
+      <div class="ph"><span class="flag">Summer</span><img src="mockups/selection/605dd79be49d40f0e41f8b3e1d7ddbc4b6ff922db4117a2ec35614be9f7a8fe8.jpg" alt="Grow Slow Towel"></div>
+      <div class="info"><span class="nm">Grow Slow Towel</span><span class="pr">€55</span></div>
+      <div class="sku">HL-TW-07 / Off-white — Terry, 90×170 cm</div>
+    </a>
+  </div>
+  <div class="viewall"><a class="cta dark" href="#">View all pieces</a></div>
+</section>
+
+<div class="band" id="garden">
+  <img src="images/garden/22813577.jpg" alt="Garden campaign">
+  <div class="scrim"></div>
+  <span class="mono tl">Campaign — In the beds</span>
+  <span class="mono tr">FIG. 01 / SS26</span>
+  <div class="cap">
+    <span class="mono">Heirloom — Gardenwear</span>
+    <h2>Worn in beds, not on runways.</h2>
+    <a class="cta" href="#shop">Shop Drop 01</a>
+  </div>
+</div>
+
+<section class="m" id="objects">
+  <div class="duo">
+    <a class="cell" href="#">
+      <div class="ph"><img src="mockups/selection/b3a6038c6f2bd3eb262d95a032c7f31aaff785f63e19c3b1e3fa2a4501ccf523.jpg" alt="Objects collection"></div>
+      <div class="info"><h3>Objects</h3><span class="mono">Collection / 01</span></div>
+    </a>
+    <a class="cell" href="#">
+      <div class="ph"><img src="mockups/selection/0d0baaf26ec24381499ba3598c9f10afe48d6761270ea844c9fbc42be281189e.jpg" alt="Lookbook"></div>
+      <div class="info"><h3>Lookbook</h3><span class="mono">SS26 / 01</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="philo" id="philosophy">
+  <span class="mono">Philosophy — Growing notes</span>
+  <div class="row">
+    <span class="n">No. 01</span>
+    <div><h3>Right plant, right place.</h3><p>Cut for the body you garden in, not the one on the mannequin. Boxy, breathable, bend-over-the-raised-bed approved.</p></div>
+  </div>
+  <div class="row">
+    <span class="n">No. 02</span>
+    <div><h3>Grown, not paid.</h3><p>Small numbered runs from certified organic cotton. When it's gone, it's gone — like June strawberries.</p></div>
+  </div>
+  <div class="row">
+    <span class="n">No. 03</span>
+    <div><h3>Plant hard, recover strong.</h3><p>Transplant shock is temporary. Roots &gt; stress. This applies to seedlings and to people.</p></div>
+  </div>
+  <div class="row">
+    <span class="n">No. 04</span>
+    <div><h3>Grow slow, last long.</h3><p>Wash cold, line dry, mend often. A Heirloom piece should outlive at least three of your fig trees.</p></div>
+  </div>
+</section>
+
+<section class="statement">
+  <span class="mono">About — Heirloom</span>
+  <h2>Apparel grown from saved seed. Fabric that composts, and slogans that only make sense if you've ever cried over a leggy seedling.</h2>
+  <div class="sub">Cultivate patience. Grow legacy.</div>
+  <div class="specs">
+    <div class="s"><span class="k">Material</span><span class="v">Organic cotton</span></div>
+    <div class="s"><span class="k">Dye</span><span class="v">Low-impact</span></div>
+    <div class="s"><span class="k">Run</span><span class="v">Numbered</span></div>
+    <div class="s"><span class="k">Care</span><span class="v">Wash cold, mend often</span></div>
+  </div>
+</section>
+
+<div class="band" style="margin-top:0">
+  <img src="images/garden/17872798.jpg" alt="Garden detail">
+  <div class="scrim"></div>
+  <span class="mono tl">Journal — Growing notes</span>
+  <span class="mono tr">FIG. 02 / SS26</span>
+  <div class="cap">
+    <span class="mono">No. 01 — Placement</span>
+    <h2>Right plant, right place.</h2>
+  </div>
+</div>
+
+<section class="m" id="field">
+  <div class="shead">
+    <h2>Field Notes — Behind the seeds</h2>
+    <span class="mono">Shot on location&nbsp;&nbsp;/&nbsp;&nbsp;Zone 7B&nbsp;&nbsp;/&nbsp;&nbsp;<b>Spring 2026</b></span>
+  </div>
+  <div class="bts">
+    <div class="cell">
+      <div class="ph"><img src="images/garden/8267adadbfb4a38da0989a93d8cf1eb8c2da3c0824c8ac79060ecf82329ee4e4.jpg" alt="Field note 1"></div>
+      <div class="note"><span class="mono">FN. 01 — Morning rounds</span><span class="mono">06:40</span></div>
+    </div>
+    <div class="cell">
+      <div class="ph"><img src="images/garden/9361b226f56a34b1045d3e359e0e958679a37d9d4dbd16259c411d028ba68216.jpg" alt="Field note 2"></div>
+      <div class="note"><span class="mono">FN. 02 — Hardening off</span><span class="mono">08:15</span></div>
+    </div>
+    <div class="cell">
+      <div class="ph"><img src="images/garden/c8bbc3a42567cd02cf60d32e15492254ad6bf32a928ac995b71d71406711e863.jpg" alt="Field note 3"></div>
+      <div class="note"><span class="mono">FN. 03 — First true leaves</span><span class="mono">17:50</span></div>
+    </div>
+    <div class="cell">
+      <div class="ph"><img src="images/garden/ce0ee6301288b7ceb39098ffca02716fe87cbfb841ec6238a8a9d36aa246380c.jpg" alt="Field note 4"></div>
+      <div class="note"><span class="mono">FN. 04 — Staking day</span><span class="mono">10:05</span></div>
+    </div>
+    <div class="cell">
+      <div class="ph"><img src="images/garden/11406258.jpg" alt="Field note 5"></div>
+      <div class="note"><span class="mono">FN. 05 — The quiet hour</span><span class="mono">19:30</span></div>
+    </div>
+    <div class="cell">
+      <div class="ph"><img src="images/garden/10296681.jpg" alt="Field note 6"></div>
+      <div class="note"><span class="mono">FN. 06 — Golden hour rounds</span><span class="mono">20:10</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="statement" style="padding-bottom:64px">
+  <span class="mono">Newsletter — The Seed Packet</span>
+  <h2 style="max-width:18ch;margin:0 auto">Get on the list. Germination guaranteed.</h2>
+</section>
+<div class="news">
+  <form onsubmit="return false">
+    <input type="email" placeholder="your@email.soil" aria-label="Email">
+    <button>Sow</button>
+  </form>
+  <div class="fine">One email per moon cycle / unsubscribe anytime</div>
+</div>
+
+<footer>
+  <div class="fgrid">
+    <div>
+      <div class="brand">HEIRLOOM</div>
+      <p>Gardenwear grown from saved seed. Small runs, long lives, dry humor.</p>
+    </div>
+    <div><h4>Shop</h4><ul><li><a href="#shop">Drop 01</a></li><li><a href="#objects">Tees</a></li><li><a href="#objects">Objects</a></li><li><a href="#">Gift cards</a></li></ul></div>
+    <div><h4>Care</h4><ul><li><a href="#">Care guide</a></li><li><a href="#">Repairs</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li></ul></div>
+    <div><h4>Roots</h4><ul><li><a href="#philosophy">Philosophy</a></li><li><a href="#field">Field notes</a></li><li><a href="#">Instagram</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="legal">
+    <span>© 2026 Heirloom — Cultivate patience. Grow legacy.</span>
+    <span>Zone 7B / All rights composted</span>
+  </div>
+</footer>
+
+</body>
+</html>
